@@ -12,8 +12,9 @@ This repo contains the **exact** configuration used to bootstrap the `garp-vader
    cd 01-install
    ./generate.sh
 
-```
+   ```
 
+   
 2. This creates `cilium-cm.yaml` in the root.
 3. Apply this to your **Hub Cluster**.
 
