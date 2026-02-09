@@ -1,0 +1,19 @@
+apiVersion: cilium.io/v2
+kind: CiliumBGPClusterConfig
+metadata:
+  name: rack0-config
+  labels:
+    peer-group: "rack0-switch"
+spec:
+  nodeSelector:
+    matchLabels:
+      rack: rack0
+  bgpInstances:
+  - name: "instance-1"
+    localASN: 65010
+    peers:
+    - name: "tor-switch-1"
+      peerASN: 65001
+      peerAddress: "172.20.2.1"
+      peerConfigRef:
+        name: "standard-peer-config"

@@ -1,0 +1,11 @@
+apiVersion: cilium.io/v2
+kind: CiliumBGPPeerConfig
+metadata:
+  name: standard-peer-config
+spec:
+  timers:
+    holdTimeSeconds: 180
+    keepAliveTimeSeconds: 60
+  gracefulRestart:
+    enabled: true
+    restartTimeSeconds: 120

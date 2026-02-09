@@ -1,0 +1,12 @@
+apiVersion: cilium.io/v2
+kind: CiliumBGPAdvertisement
+metadata:
+  name: advertise-external-ips
+spec:
+  clusterConfigSelector:
+    matchLabels:
+      peer-group: "rack0-switch"
+  advertisements:
+  - advertisementType: "Service"
+    service:
+      contract: "LoadBalancerIP"
