@@ -1,0 +1,16 @@
+apiVersion: cilium.io/v2
+kind: CiliumBGPAdvertisement
+metadata:
+  name: advertise-external-ips
+  labels:
+    advertise: 'true'
+spec:
+  advertisements:
+    - advertisementType: Service
+      service:
+        addresses:
+          - LoadBalancerIP
+      # Only advertise services labeled io.cilium/bgp-control-plane=true
+      selector:
+        matchLabels:
+          io.cilium/bgp-control-plane: 'true'

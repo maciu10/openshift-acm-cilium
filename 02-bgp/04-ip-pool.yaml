@@ -3,8 +3,10 @@ kind: CiliumLoadBalancerIPPool
 metadata:
   name: pool-external
 spec:
-  cidrs:
-  - cidr: "172.20.3.0/24"
+  disabled: false
+  allowFirstLastIPs: 'Yes'
+  blocks:
+    - cidr: 172.20.245.128/25
   serviceSelector:
     matchLabels:
-      io.cilium/bgp-control-plane: "true"
+      io.cilium/bgp-control-plane: 'true'

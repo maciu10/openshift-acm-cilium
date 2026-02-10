@@ -9,9 +9,7 @@ OUTPUT_FILE="../cilium-cm.yaml"
 
 echo "🔹 Generating Cilium $CILIUM_VERSION Manifests..."
 
-# 1. Generate Raw YAML (Your Exact Command + Critical Bootstrap Fixes)
-# Note: I added 'operator.hostNetwork' and 'tolerations' because 
-# strictly speaking, OpenShift Bootstrap requires them to survive reboots.
+# 1. Generate Raw YAML
 helm template cilium cilium/cilium --version $CILIUM_VERSION \
    --namespace cilium \
    --set operator.replicas=1 \
@@ -35,7 +33,7 @@ helm template cilium cilium/cilium --version $CILIUM_VERSION \
    --set operator.tolerations[1].operator="Exists" \
    > cilium-install-raw.yaml
 
-# 2. Append the SCC RoleBinding (Critical for OpenShift)
+# 2. Append SCC RoleBinding
 cat <<END >> cilium-install-raw.yaml
 ---
 apiVersion: rbac.authorization.k8s.io/v1
@@ -56,7 +54,6 @@ subjects:
 END
 
 # 3. Wrap in ACM ConfigMap
-echo "🔹 Wrapping in ACM ConfigMap..."
 cat <<END > $OUTPUT_FILE
 apiVersion: v1
 kind: ConfigMap
@@ -77,9 +74,7 @@ data:
   01-install.yaml: |
 END
 
-# Indent and append
 sed 's/^/    /' cilium-install-raw.yaml >> $OUTPUT_FILE
 rm cilium-install-raw.yaml
 
-echo "✅ Done! Apply this file to your Hub Cluster:"
-echo "👉 $OUTPUT_FILE"
+echo "✅ Generated: $OUTPUT_FILE"

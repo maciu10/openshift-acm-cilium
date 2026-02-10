@@ -1,11 +1,20 @@
 apiVersion: cilium.io/v2
 kind: CiliumBGPPeerConfig
 metadata:
-  name: standard-peer-config
+  name: cilium-bgp-peer-config
 spec:
+  ebgpMultihop: 1
   timers:
-    holdTimeSeconds: 180
-    keepAliveTimeSeconds: 60
+    connectRetryTimeSeconds: 120
+    holdTimeSeconds: 9
+    keepAliveTimeSeconds: 3
   gracefulRestart:
     enabled: true
     restartTimeSeconds: 120
+  families:
+    - afi: ipv4
+      safi: unicast
+      # This tells the peer to look for Advertisements with label advertise=true
+      advertisements:
+        matchLabels:
+          advertise: 'true'
